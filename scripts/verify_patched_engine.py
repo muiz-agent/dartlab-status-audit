@@ -60,7 +60,7 @@ def expect(case, result, status, estimate=None, min_cell=None):
         se=result.get("se", float("nan"))
         expected=(abs(estimate)/se if se==se and se>0 else
                   float("inf") if se==0 and estimate!=0 else float("nan"))
-        check(case, margin==expected or math.isclose(margin,expected,rel_tol=0.0,abs_tol=1e-12),
+        check(case, margin==expected or (math.isnan(margin) and math.isnan(expected)) or math.isclose(margin,expected,rel_tol=0.0,abs_tol=1e-12),
               "sensitivity_flip_margin_se=%r expected=%r" % (margin,expected))
     if min_cell is not None:
         check(case, result.get("min_cell") == min_cell,
