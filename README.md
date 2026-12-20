@@ -72,18 +72,17 @@ The publicly downloadable 36,480-call artifact is the original GitHub
 Actions artifact zip, republished unchanged as a release asset so it can
 be downloaded without a GitHub token:
 
-- Producing workflow run: `engine-calls-full` run 50644684741
-  (https://github.com/muiz-agent/dartlab-status-audit/actions/runs/50644684741)
+- Producing workflow run: `engine-calls-full` run 50677375753
+  (https://github.com/muiz-agent/dartlab-status-audit/actions/runs/50677375753)
 - Repository commit that produced it:
-  `25f418e9e14a1b079d15e6e59212366d2a043701`
-- Release: https://github.com/muiz-agent/dartlab-status-audit/releases/tag/audit-artifact-50644684741
-- Direct download: https://github.com/muiz-agent/dartlab-status-audit/releases/download/audit-artifact-50644684741/engine-calls-full-50644684741.zip
-- Zip size / SHA-256: 4,420,740 bytes /
-  `e629c1c4f6f0db9c3b91149ace2b1508cacbf29e833b35dfad21c4fec6a91c0a`
+  `39c6207de97aa461805fa5405a4998ffa65bb5a8`
+- Release: https://github.com/muiz-agent/dartlab-status-audit/releases/tag/audit-artifact-50677375753
+- Direct download: https://github.com/muiz-agent/dartlab-status-audit/releases/download/audit-artifact-50677375753/engine-calls-full-50677375753.zip
+- Zip size / SHA-256: 4,415,222 bytes /
+  `ca11564d87e5ca4ebae57e695ab38ad26530ee50ced1f7df1d462dfe252b9b5d`
 
-Later commits only reconstructed earlier-call provenance and made
-maintenance/documentation changes; they did not change the 36,480-call
-tables. A cell-by-cell comparison of the public artifact against the
+The documentation commit that records this provenance does not change
+the 36,480-call tables. A cell-by-cell comparison of the public artifact against the
 committed tables is documented in ARTIFACT_PROVENANCE.md and can be
 reproduced with `scripts/compare_public_artifact.py <zip-path>`: every
 non-timing difference is a last-bit float difference (maximum

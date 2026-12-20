@@ -72,8 +72,8 @@ def main():
     assert all(r["passed"]=="true" for r in earlier
                if r["call_group"]=="metamorphic_transform")
     assert "blank by design for the other" in report
-    assert "50644684741" in report
-    assert "25f418e9e14a1b079d15e6e59212366d2a043701" in report
+    assert "50677375753" in report
+    assert "39c6207de97aa461805fa5405a4998ffa65bb5a8" in report
     assert os.path.exists(os.path.join(ROOT,"ARTIFACT_PROVENANCE.md"))
     for wf in ("verify.yml","engine-calls-full.yml"):
         body=open(os.path.join(ROOT,".github/workflows",wf)).read()

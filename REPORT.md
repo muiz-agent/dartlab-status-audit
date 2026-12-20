@@ -78,14 +78,13 @@ patch (API_PATCH.md; unified-diff artifact in
 ### Public full-run artifact provenance
 
 The public 36,480-call artifact zip is the original GitHub Actions
-artifact from `engine-calls-full` run 50644684741, produced at
-repository commit `25f418e9e14a1b079d15e6e59212366d2a043701` and
-republished unchanged (4,420,740 bytes, SHA-256
-`e629c1c4f6f0db9c3b91149ace2b1508cacbf29e833b35dfad21c4fec6a91c0a`)
-at https://github.com/muiz-agent/dartlab-status-audit/releases/tag/audit-artifact-50644684741
-so anyone can download it without a GitHub token. Later commits only
-reconstructed earlier-call provenance and made maintenance changes;
-they did not change the 36,480-call tables. Cell-by-cell comparison
+artifact from `engine-calls-full` run 50677375753, produced at
+repository commit `39c6207de97aa461805fa5405a4998ffa65bb5a8` and
+republished unchanged (4,415,222 bytes, SHA-256
+`ca11564d87e5ca4ebae57e695ab38ad26530ee50ced1f7df1d462dfe252b9b5d`)
+at https://github.com/muiz-agent/dartlab-status-audit/releases/tag/audit-artifact-50677375753
+so anyone can download it without a GitHub token. The documentation commit that records this provenance does not change
+the 36,480-call tables. Cell-by-cell comparison
 against the committed tables (ARTIFACT_PROVENANCE.md, reproducible via
 `scripts/compare_public_artifact.py`): in the 36,480-row per-call table
 the only differing cells are `latency_ms` (all rows, wall-clock timing)
