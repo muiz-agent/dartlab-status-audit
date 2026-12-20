@@ -40,7 +40,7 @@ python3 scripts/run_all.py        # causal + queue/regret; summaries -> results/
                                   # raw npz arrays -> data/ (committed layout)
 python3 scripts/verify.py         # manifest hashes (all tracked files) +
                                   # engine-call tables + placeholder scan
-python3 scripts/verify_causal_dtsa.py  # independent verifier, 17 checks,
+python3 scripts/verify_causal_dtsa.py  # independent verifier, 19 checks,
                                   # recomputes from data/*.npz
 python3 scripts/earlier_engine_calls.py  # rebuild the 423-row earlier-call table
 python3 scripts/make_figures.py   # regenerate figures/*.svg from results/;

@@ -128,7 +128,7 @@ positivity, status still IDENTIFIED throughout. The engine returns no SE/CI/warn
 stratified companion on the same rows. At gamma=16, N=8000, core panel
 (128 seeds/DGP): flip rate 1.000 (linear, nonlinear, heteroskedastic,
 misspecification), 0.984 binary, 0.797 positivity — measured on actual
-engine calls, matching the estimator-draw panel. Push CI runs a smoke
+engine calls, close to the estimator-draw panel (binary 0.984 vs 0.988; positivity 0.797 vs 0.766). Push CI runs a smoke
 subset only; the full 36,480-call run is the manual
 `.github/workflows/engine-calls-full.yml` workflow, which fails if
 the rerun differs from the committed tables in any field other than
@@ -165,7 +165,7 @@ Decision loss: 0 correct sign, |ATE| wrong sign, |ATE|/2 abstain.
   is below delta=1), so the 0.61-0.93 range does not cover all six DGPs. Sensitivity to unobserved confounding triggers no
   status warning — by design, and that is the under-specification.
 - The correct gate cannot detect unobserved confounding either: at gamma=16,
-  N=8000 it emits 100% with flip rate 1.000 in 5 of 6 DGPs. At gamma=13,
+  N=8000 it emits 100% in 5 of 6 DGPs, with flip rate 1.000 in four of them and 0.988 in binary. At gamma=13,
   N=2000 it mostly abstains (SE inflated by gamma^2 Var(U)). Decision loss
   there, by DGP (gate vs stratified/IPW; naive 3.00 and oracle 0.00 for the
   -3-ATE DGPs): linear 1.50 vs 2.81, nonlinear 1.50 vs 2.73,
@@ -243,7 +243,7 @@ Full reruns produced byte-identical summaries and raw arrays (causal: all
 covers every tracked file in this repository except the manifest itself
 (`scripts/verify.py` checks coverage as well as hashes). Independent
 verifier: `python3 scripts/verify_causal_dtsa.py` recomputes metrics from
-`data/*.npz` on a separate code path; 17/17 checks pass, and CI runs it on
+`data/*.npz` on a separate code path; 19/19 checks pass, and CI runs it on
 every push. CI pins the upstream engine by full commit SHA
 (`31a25e2038fe7c1e89965b9f1e69ca21f9af3a29`, asserted with
 `git rev-parse HEAD`), never by the movable `v0.1.0-preview` tag, and
