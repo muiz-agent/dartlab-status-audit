@@ -12,6 +12,7 @@ Usage:
 """
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -42,6 +43,7 @@ def gate(min_cell, propensity_min, propensity_max, se, estimate,
     elif (min_cell <= MIN_CELL_FRAGILE
           or propensity_min < PROPENSITY_LOW
           or propensity_max > PROPENSITY_HIGH
+          or not math.isfinite(se)
           or (outcome_scale is not None
               and se >= SE_FRAGILE_RELATIVE * outcome_scale)):
         status = "FRAGILE_UNDER_ASSUMPTIONS"

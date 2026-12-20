@@ -27,7 +27,7 @@ is honest but under-specified for an agent consumer.
 |---|---|---|
 | `min_cell` | Smallest treated/control count over adjustment strata | rows already read |
 | `propensity_range` | `[min, max]` empirical treated share per stratum | rows already read |
-| `se` | Closed-form stratified standard error under the declared design | closed form |
+| `se` | Closed-form stratified standard error; NaN when any arm has fewer than two rows | closed form |
 | `sensitivity_flip_product` | `|estimate|` — bias product `prevalence_gap * gamma` that nullifies the estimate | estimate alone |
 
 ## Proposed graded status

@@ -19,6 +19,7 @@ constructions recorded in results/causal_summary.json:
 Run: python3 -m unittest discover -s tests
 """
 import json
+import math
 import os
 import sys
 import unittest
@@ -41,6 +42,12 @@ class GateTest(unittest.TestCase):
                        estimate=-3.0)
             self.assertEqual(out["status"], "FRAGILE_UNDER_ASSUMPTIONS")
             self.assertEqual(out["sensitivity_flip_product"], 3.0)
+
+    def test_undefined_se_is_fragile(self):
+        out = gate(min_cell=100, propensity_min=0.5, propensity_max=0.5,
+                   se=float("nan"), estimate=-3.0)
+        self.assertEqual(out["status"], "FRAGILE_UNDER_ASSUMPTIONS")
+        self.assertTrue(math.isnan(out["se"]))
 
     def test_tc5_balanced_identified(self):
         out = gate(min_cell=1000, propensity_min=0.5, propensity_max=0.5,

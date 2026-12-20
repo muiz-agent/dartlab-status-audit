@@ -68,7 +68,7 @@ def expect(case, result, status, estimate=None, min_cell=None):
     lo, hi = result.get("propensity_range", (None, None))
     check(case, lo is not None and 0.0 <= lo <= hi <= 1.0,
           "propensity_range=%r" % (result.get("propensity_range"),))
-    check(case, isinstance(result.get("se"), float) and result["se"] >= 0.0,
+    check(case, isinstance(result.get("se"), float) and (result["se"] >= 0.0 or math.isnan(result["se"])),
           "se=%r" % (result.get("se"),))
     return result
 
@@ -102,6 +102,9 @@ def main():
                                                 design_min)
         result = cd.causal.estimate(
             dict(cd.C_PROTOCOL), cd.rows_from_counts(ca, counts, False))
+        if case == "TC3":
+            check(case, math.isnan(result.get("se", 0.0)),
+                  "se=%r expected=nan for one-row arm" % (result.get("se"),))
         if status == "ABSTAIN":
             expect(case, result, status)
         else:

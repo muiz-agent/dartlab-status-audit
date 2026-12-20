@@ -18,7 +18,7 @@ git apply /path/to/causal-diagnostics.patch
 ```
 
 What it adds to every non-ABSTAIN `causal.estimate` result:
-`min_cell`, `propensity_range`, `se` (closed-form stratified),
+`min_cell`, `propensity_range`, `se` (closed-form stratified; NaN if any arm has <2 rows),
 `sensitivity_flip_product` (= |estimate|), and a graded
 `FRAGILE_UNDER_ASSUMPTIONS` status when `min_cell <= 10` or an empirical
 propensity leaves `[0.01, 0.99]`. The `se` field is emitted but no
