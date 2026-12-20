@@ -19,7 +19,7 @@ git apply /path/to/causal-diagnostics.patch
 
 What it adds to every non-ABSTAIN `causal.estimate` result:
 `min_cell`, `propensity_range`, `se` (closed-form stratified; NaN if any arm has <2 rows),
-`sensitivity_flip_product` (= |estimate|), and a graded
+`sensitivity_flip_margin_se` (= |estimate|/se; standardized sign-flip margin), and a graded
 `FRAGILE_UNDER_ASSUMPTIONS` status when `min_cell <= 10` or an empirical
 propensity leaves `[0.01, 0.99]`. The `se` field is emitted but no
 absolute outcome-unit SE cutoff is applied (scale-dependent; see
@@ -37,7 +37,7 @@ Constructions are the deterministic rows recorded in
 
 | Case | Construction | Patched result |
 |---|---|---|
-| TC1 | linear, gamma=13, N=2000, adjust=[c], undeclared U | IDENTIFIED, estimate +0.4533714299379439, min_cell 266, propensity_range [0.464, 0.734], se 0.28500972311395256, sensitivity_flip_product 0.4533714299379439 |
+| TC1 | linear, gamma=13, N=2000, adjust=[c], undeclared U | IDENTIFIED, estimate +0.4533714299379439, min_cell 266, propensity_range [0.464, 0.734], se 0.28500972311395256, sensitivity_flip_margin_se 1.5907226777546708 |
 | TC2 | positivity fixed counts, N=4000, min cell 2 | FRAGILE_UNDER_ASSUMPTIONS, estimate -3.0 |
 | TC3 | positivity fixed counts, N=4000, min cell 1 | FRAGILE_UNDER_ASSUMPTIONS, estimate -3.0 |
 | TC4 | positivity fixed counts, N=4000, min cell 0 | ABSTAIN (unchanged) |

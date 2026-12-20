@@ -41,7 +41,7 @@ class GateTest(unittest.TestCase):
                        propensity_max=propensity_max, se=0.0,
                        estimate=-3.0)
             self.assertEqual(out["status"], "FRAGILE_UNDER_ASSUMPTIONS")
-            self.assertEqual(out["sensitivity_flip_product"], 3.0)
+            self.assertTrue(math.isinf(out["sensitivity_flip_margin_se"]))
 
     def test_undefined_se_is_fragile(self):
         out = gate(min_cell=100, propensity_min=0.5, propensity_max=0.5,
@@ -53,13 +53,13 @@ class GateTest(unittest.TestCase):
         out = gate(min_cell=1000, propensity_min=0.5, propensity_max=0.5,
                    se=0.0, estimate=-3.0)
         self.assertEqual(out["status"], "IDENTIFIED_UNDER_ASSUMPTIONS")
-        self.assertEqual(out["sensitivity_flip_product"], 3.0)
+        self.assertTrue(math.isinf(out["sensitivity_flip_margin_se"]))
 
     def test_tc6_declared_oracle_identified(self):
         out = gate(min_cell=77, propensity_min=0.37714285714285717,
                    propensity_max=0.846, se=0.0, estimate=-3.0)
         self.assertEqual(out["status"], "IDENTIFIED_UNDER_ASSUMPTIONS")
-        self.assertEqual(out["sensitivity_flip_product"], 3.0)
+        self.assertTrue(math.isinf(out["sensitivity_flip_margin_se"]))
 
     def test_tc1_unobserved_confounding_keeps_status_adds_companion(self):
         # Traceable construction: linear_gaussian, gamma=13, N=2000,
@@ -71,8 +71,8 @@ class GateTest(unittest.TestCase):
                    propensity_max=0.734, se=0.28500972311395256,
                    estimate=0.4533714299379439)
         self.assertEqual(out["status"], "IDENTIFIED_UNDER_ASSUMPTIONS")
-        self.assertAlmostEqual(out["sensitivity_flip_product"],
-                               0.4533714299379439)
+        self.assertAlmostEqual(out["sensitivity_flip_margin_se"],
+                               0.4533714299379439/0.28500972311395256)
 
     def test_se_threshold_is_scale_relative(self):
         small = gate(min_cell=100, propensity_min=0.5, propensity_max=0.5,
@@ -97,7 +97,7 @@ class GateTest(unittest.TestCase):
         self.assertEqual(fails, ["TC1", "TC2", "TC3"])
         tc1 = cases[0]
         self.assertIn("0.453371", tc1["actual_v0_1_0_preview"])
-        self.assertIn("0.453371", tc1["expected_under_proposal"])
+        self.assertIn("1.590722", tc1["expected_under_proposal"])
 
 
 if __name__ == "__main__":

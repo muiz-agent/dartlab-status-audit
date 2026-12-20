@@ -28,7 +28,7 @@ is honest but under-specified for an agent consumer.
 | `min_cell` | Smallest treated/control count over adjustment strata | rows already read |
 | `propensity_range` | `[min, max]` empirical treated share per stratum | rows already read |
 | `se` | Closed-form stratified standard error; NaN when any arm has fewer than two rows | closed form |
-| `sensitivity_flip_product` | `|estimate|` — bias product `prevalence_gap * gamma` that nullifies the estimate | estimate alone |
+| `sensitivity_flip_margin_se` | `|estimate| / se` — standardized distance from estimate to sign flip; NaN if se undefined, inf if se=0 and estimate nonzero. This measures sampling margin, not unobserved-confounding detection | estimate and se |
 
 ## Proposed graded status
 

@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 import causal_dtsa as cd  # noqa: E402  (imports causal via DARTLAB_ENGINE_DIR)
 
 DIAGNOSTICS = ("min_cell", "propensity_range", "se",
-               "sensitivity_flip_product")
+               "sensitivity_flip_margin_se")
 FAILURES = []
 
 
@@ -56,12 +56,12 @@ def expect(case, result, status, estimate=None, min_cell=None):
               math.isclose(result.get("estimate", float("nan")), estimate,
                            rel_tol=0.0, abs_tol=1e-12),
               "estimate=%r expected=%r" % (result.get("estimate"), estimate))
-        check(case,
-              math.isclose(result.get("sensitivity_flip_product",
-                                      float("nan")),
-                           abs(estimate), rel_tol=0.0, abs_tol=1e-12),
-              "sensitivity_flip_product=%r expected=%r"
-              % (result.get("sensitivity_flip_product"), abs(estimate)))
+        margin=result.get("sensitivity_flip_margin_se", float("nan"))
+        se=result.get("se", float("nan"))
+        expected=(abs(estimate)/se if se==se and se>0 else
+                  float("inf") if se==0 and estimate!=0 else float("nan"))
+        check(case, margin==expected or math.isclose(margin,expected,rel_tol=0.0,abs_tol=1e-12),
+              "sensitivity_flip_margin_se=%r expected=%r" % (margin,expected))
     if min_cell is not None:
         check(case, result.get("min_cell") == min_cell,
               "min_cell=%r expected=%r" % (result.get("min_cell"), min_cell))

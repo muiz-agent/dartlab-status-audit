@@ -8,7 +8,7 @@ index 321a850..6710c9f 100644
              for a,b in strata.values() for t,group in enumerate((a,b)) for y in group)/len(rows)
 -    return dict(**decision,estimate=float(ate),ipw=float(ipw),scope='sample distribution under declared DAG and assumptions only')
 +    # Additive diagnostics proposal (status-contract audit, POIDH 1618):
-+    # min_cell / propensity_range / se / sensitivity_flip_product are
++    # min_cell / propensity_range / se / sensitivity_flip_margin_se are
 +    # emitted in every non-ABSTAIN regime; FRAGILE grades thin overlap.
 +    # Thresholds are a calibrated proposal for maintainer review, and
 +    # the se criterion is deliberately NOT an absolute outcome-unit
@@ -34,7 +34,7 @@ index 321a850..6710c9f 100644
 +    fragile=min_cell<=10 or min(props)<0.01 or max(props)>0.99
 +    out=dict(**decision,estimate=float(ate),ipw=float(ipw),
 +             min_cell=min_cell,propensity_range=[min(props),max(props)],
-+             se=se,sensitivity_flip_product=abs(float(ate)),
++             se=se,sensitivity_flip_margin_se=(abs(float(ate))/se if se==se and se>0 else float('inf') if se==0 and ate!=0 else float('nan')),
 +             scope='sample distribution under declared DAG and assumptions only')
 +    if fragile:out['status']='FRAGILE_UNDER_ASSUMPTIONS'
 +    return out

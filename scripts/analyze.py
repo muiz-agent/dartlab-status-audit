@@ -36,7 +36,7 @@ def gate(min_cell, propensity_min, propensity_max, se, estimate,
         "min_cell": min_cell,
         "propensity_range": [propensity_min, propensity_max],
         "se": se,
-        "sensitivity_flip_product": abs(estimate),
+        "sensitivity_flip_margin_se": (abs(estimate)/se if math.isfinite(se) and se>0 else float("inf") if se==0 and estimate!=0 else float("nan")),
     }
     if min_cell == 0:
         status = "ABSTAIN"

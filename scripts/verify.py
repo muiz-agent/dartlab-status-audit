@@ -84,7 +84,7 @@ def main():
     cases=json.load(open(os.path.join(ROOT,"tests/failing_test_cases.json")))["cases"]
     assert [c["id"] for c in cases]==["TC1","TC2","TC3","TC4","TC5","TC6"]
     assert "0.4533714299379439" in cases[0]["actual_v0_1_0_preview"]
-    assert "0.4533714299379439" in cases[0]["expected_under_proposal"]
+    assert "1.5907226777546708" in cases[0]["expected_under_proposal"]
     # CI must pin upstream by full SHA (never the movable tag), assert
     # it, compare reruns, run patched acceptance, and stay read-only.
     for wf in ("verify.yml","engine-calls-full.yml"):

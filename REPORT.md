@@ -295,7 +295,7 @@ patch and failing tests.
 ## Recommendation
 
 Adopt API_PATCH.md: additive `min_cell`, `propensity_range`, `se`,
-`sensitivity_flip_product` fields; `FRAGILE_UNDER_ASSUMPTIONS` gate;
+`sensitivity_flip_margin_se` fields; `FRAGILE_UNDER_ASSUMPTIONS` gate;
 queue SD/relaxation companion; regret relative gap. Done tests TC1-TC6 in
 `tests/`, executed against the patched engine in CI
 (`scripts/verify_patched_engine.py`); TC1 is the linear/gamma=13/
