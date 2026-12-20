@@ -44,13 +44,13 @@ def main():
         fh.write(svg_line_chart(
             fig1, "False Safe Rate (delta=1) vs gamma, linear DGP N=8000",
             "gamma (unobserved-confounding strength)",
-            "FSR delta=1 (stratified)", y_min=0, y_max=1))
+            "FSR delta=1 (stratified)", y_min=0, y_max=1, annotations=[(13,0.0,"gamma=13: 0",-54,-18),(16,0.927,"gamma=16: 0.927",-62,-18)]))
     out2 = os.path.join(ROOT, "figures", "figure2-positivity-sd.svg")
     with open(out2, "w", encoding="utf-8") as fh:
         fh.write(svg_line_chart(
             fig2, "Estimator SD vs min cell, linear DGP positivity panel",
             "log10(design min cell)  [0=1, 1=10, 2=100, 3=1000]",
-            "estimator SD (stratified)", y_min=0))
+            "estimator SD (stratified)", y_min=0, annotations=[(0,0.5,"min cell 1: SD 0.500",76,-14),(3,0.032,"min cell 1000: SD 0.032",-84,-18)]))
     print("wrote", out1, len(fig1), "points;", out2, len(fig2), "points")
     return 0
 

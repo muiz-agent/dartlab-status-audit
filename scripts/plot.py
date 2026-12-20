@@ -15,7 +15,7 @@ import os
 import sys
 
 
-def svg_line_chart(points, title, x_label, y_label, width=720, height=420, y_min=None, y_max=None):
+def svg_line_chart(points, title, x_label, y_label, width=820, height=500, y_min=None, y_max=None, annotations=()):
     xs = [p[0] for p in points]
     ys = [p[1] for p in points]
     x0, x1 = min(xs), max(xs)
@@ -26,7 +26,7 @@ def svg_line_chart(points, title, x_label, y_label, width=720, height=420, y_min
         y0 = y_min if y_min <= min(ys) else y0
     if y_max is not None:
         y1 = y_max if y_max >= max(ys) else y1
-    left, right, top, bottom = 70, 20, 44, 56
+    left, right, top, bottom = 82, 34, 58, 68
     pw, ph = width - left - right, height - top - bottom
 
     def px(x):
@@ -44,6 +44,7 @@ def svg_line_chart(points, title, x_label, y_label, width=720, height=420, y_min
                      f'y2="{top+ph+5}" stroke="black"/>'
                      f'<text x="{px(xv):.1f}" y="{top+ph+18}" text-anchor="middle">'
                      f'{xv:.4g}</text>')
+        ticks.append(f'<line x1="{left}" y1="{py(yv):.1f}" x2="{left+pw}" y2="{py(yv):.1f}" stroke="#dddddd"/>')
         ticks.append(f'<line x1="{left-5}" y1="{py(yv):.1f}" x2="{left}" '
                      f'y2="{py(yv):.1f}" stroke="black"/>'
                      f'<text x="{left-8}" y="{py(yv)+4:.1f}" text-anchor="end">'
@@ -57,7 +58,9 @@ def svg_line_chart(points, title, x_label, y_label, width=720, height=420, y_min
         f'<line x1="{left}" y1="{top+ph}" x2="{left+pw}" y2="{top+ph}" stroke="black"/>',
         f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top+ph}" stroke="black"/>',
         *ticks,
-        f'<polyline fill="none" stroke="#b3541e" stroke-width="2" points="{polyline}"/>',
+        f'<polyline fill="none" stroke="#2456a6" stroke-width="3" stroke-linejoin="round" points="{polyline}"/>',
+        *[f'<circle cx="{px(x):.1f}" cy="{py(y):.1f}" r="4" fill="white" stroke="#2456a6" stroke-width="2"/>' for x,y in points],
+        *[f'<line x1="{px(x):.1f}" y1="{py(y):.1f}" x2="{px(x)+dx:.1f}" y2="{py(y)+dy:.1f}" stroke="#555555"/><text x="{px(x)+dx:.1f}" y="{py(y)+dy-6:.1f}" text-anchor="middle" font-weight="bold">{label}</text>' for x,y,label,dx,dy in annotations],
         f'<text x="{left+pw/2}" y="{height-12}" text-anchor="middle">{x_label}</text>',
         f'<text x="18" y="{top+ph/2}" text-anchor="middle" '
         f'transform="rotate(-90 18 {top+ph/2})">{y_label}</text>',
