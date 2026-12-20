@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" font-family="sans-serif" font-size="13">
+<rect width="720" height="420" fill="white"/>
+<text x="360.0" y="24" text-anchor="middle" font-size="16" font-weight="bold">Estimator SD vs min cell, linear DGP positivity panel</text>
+<line x1="70" y1="364" x2="700" y2="364" stroke="black"/>
+<line x1="70" y1="44" x2="70" y2="364" stroke="black"/>
+<line x1="70.0" y1="364" x2="70.0" y2="369" stroke="black"/><text x="70.0" y="382" text-anchor="middle">0</text>
+<line x1="65" y1="364.0" x2="70" y2="364.0" stroke="black"/><text x="62" y="368.0" text-anchor="end">0</text>
+<line x1="227.5" y1="364" x2="227.5" y2="369" stroke="black"/><text x="227.5" y="382" text-anchor="middle">0.75</text>
+<line x1="65" y1="284.0" x2="70" y2="284.0" stroke="black"/><text x="62" y="288.0" text-anchor="end">0.139</text>
+<line x1="385.0" y1="364" x2="385.0" y2="369" stroke="black"/><text x="385.0" y="382" text-anchor="middle">1.5</text>
+<line x1="65" y1="204.0" x2="70" y2="204.0" stroke="black"/><text x="62" y="208.0" text-anchor="end">0.278</text>
+<line x1="542.5" y1="364" x2="542.5" y2="369" stroke="black"/><text x="542.5" y="382" text-anchor="middle">2.25</text>
+<line x1="65" y1="124.0" x2="70" y2="124.0" stroke="black"/><text x="62" y="128.0" text-anchor="end">0.4171</text>
+<line x1="700.0" y1="364" x2="700.0" y2="369" stroke="black"/><text x="700.0" y="382" text-anchor="middle">3</text>
+<line x1="65" y1="44.0" x2="70" y2="44.0" stroke="black"/><text x="62" y="48.0" text-anchor="end">0.5561</text>
+<polyline fill="none" stroke="#b3541e" stroke-width="2" points="70.0,76.3 133.2,162.3 216.8,232.8 280.0,272.5 343.2,298.2 426.8,321.2 490.0,332.3 553.2,338.9 636.8,344.2 700.0,345.5"/>
+<text x="385.0" y="408" text-anchor="middle">log10(design min cell)  [0=1, 1=10, 2=100, 3=1000]</text>
+<text x="18" y="204.0" text-anchor="middle" transform="rotate(-90 18 204.0)">estimator SD (stratified)</text>
+</svg>

@@ -1,0 +1,91 @@
+{
+ "aggregate_rows": 426,
+ "counts": {
+  "completion_calls": 14976,
+  "core_calls": 18432,
+  "earlier_actual_engine_calls": 423,
+  "new_actual_engine_calls": 36480,
+  "subsample_calls": 3072,
+  "total_actual_causal_engine_calls": 36903
+ },
+ "design": {
+  "completion": {
+   "Ns": [
+    500,
+    2000,
+    8000
+   ],
+   "calls": 14976,
+   "gammas": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    15
+   ],
+   "seeds": 64
+  },
+  "core": {
+   "Ns": [
+    500,
+    2000,
+    8000
+   ],
+   "calls": 18432,
+   "dgps": [
+    "linear_gaussian",
+    "nonlinear_u_quad",
+    "binary_probit",
+    "heteroskedastic",
+    "positivity",
+    "misspec_coarsened"
+   ],
+   "gammas": [
+    -4,
+    0,
+    6,
+    11,
+    12,
+    13,
+    14,
+    16
+   ],
+   "seeds": 128
+  },
+  "n16000": "not run: engine caps rows at 10000 (documented ValueError)",
+  "subsample": {
+   "calls": 3072,
+   "gammas": [
+    11,
+    12,
+    13,
+    16
+   ],
+   "parent_N": 8000,
+   "seeds": 64,
+   "sizes": [
+    500,
+    2000
+   ]
+  }
+ },
+ "files": {
+  "aggregate_csv": "engine_calls_aggregate.csv",
+  "per_call_csv": "engine_calls_per_call.csv"
+ },
+ "max_abs_diff_engine_ipw": 3.1885605267234496e-13,
+ "max_abs_diff_engine_stratified": 1.3128387266192476e-14,
+ "runtime_seconds": 1024.986037492752,
+ "status_counts": {
+  "ABSTAIN": 283,
+  "IDENTIFIED_UNDER_ASSUMPTIONS": 36197
+ }
+}

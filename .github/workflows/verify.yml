@@ -1,0 +1,50 @@
+name: verify-dartlab-status-audit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  # Upstream engine is pinned by full commit SHA, never by movable tag.
+  DARTLAB_UPSTREAM_SHA: 31a25e2038fe7c1e89965b9f1e69ca21f9af3a29
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python3 scripts/verify.py
+      - run: python3 scripts/verify_causal_dtsa.py
+      - run: python3 -m unittest discover -s tests
+      - name: Full rerun from pinned engine checkout, compared to committed
+        run: |
+          git clone https://github.com/ivxxbeats/DartLab-Genome /tmp/DartLab-Genome
+          git -C /tmp/DartLab-Genome checkout --detach "$DARTLAB_UPSTREAM_SHA"
+          test "$(git -C /tmp/DartLab-Genome rev-parse HEAD)" = "$DARTLAB_UPSTREAM_SHA"
+          export DARTLAB_ENGINE_DIR=/tmp/DartLab-Genome/engines/six-engine-preview
+          mkdir -p /tmp/committed
+          cp -a results data figures /tmp/committed/
+          python3 scripts/run_all.py
+          python3 scripts/compare_rerun.py --mode repo \
+            --committed /tmp/committed --rerun .
+          python3 scripts/make_figures.py
+          diff -r /tmp/committed/figures figures
+      - name: Engine-call smoke subset (full 36,480-call run is manual workflow)
+        run: |
+          export DARTLAB_ENGINE_DIR=/tmp/DartLab-Genome/engines/six-engine-preview
+          python3 scripts/engine_calls.py --seeds 1 --completion-seeds 1 --subsample-seeds 1 --outdir /tmp/engine-calls-smoke
+  patched-engine-acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Apply proposal patch to pinned upstream and run TC1-TC6
+        run: |
+          git clone https://github.com/ivxxbeats/DartLab-Genome /tmp/DartLab-Genome-patched
+          git -C /tmp/DartLab-Genome-patched checkout --detach "$DARTLAB_UPSTREAM_SHA"
+          test "$(git -C /tmp/DartLab-Genome-patched rev-parse HEAD)" = "$DARTLAB_UPSTREAM_SHA"
+          git -C /tmp/DartLab-Genome-patched apply "$GITHUB_WORKSPACE/proposals/causal-diagnostics.patch"
+          export DARTLAB_ENGINE_DIR=/tmp/DartLab-Genome-patched/engines/six-engine-preview
+          python3 scripts/verify_patched_engine.py

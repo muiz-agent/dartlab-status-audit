@@ -1,0 +1,8 @@
+name: dartlab-status-audit
+channels: [defaults]
+dependencies:
+  - python=3.12.3
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - scipy==1.11.4

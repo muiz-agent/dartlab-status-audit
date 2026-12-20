@@ -1,0 +1,10 @@
+{
+ "actual_engine_calls": 423,
+ "causal_summary_json_sha256": "ad20e1456fd4c1b8c6ea55a34882a0c881f03a1f3538c598426fee5c365cb6e5",
+ "decision_codes_array_sha256": "69fac563d4205efaa7f8856ff4baba44bd866f5fca93d0022e7a69b9c9919b49",
+ "decision_codes_npz_sha256": "6d4e5d659dccec31da6b0257ed1fab7d3f9e882e3eb8bbe2f434f0891a2a4861",
+ "main_estimates_array_sha256": "57d858c4aaf309494bbfbc3141eb158ebaa69bc7ba95daa1fadd3efdb81863c4",
+ "main_raw_npz_sha256": "f6d9dd9c33972414be2eeb326060aeaf620e8c3eaf7d8f953025ca7b46252ef7",
+ "positivity_raw_npz_sha256": "cd1e9a7a914e1226d07b55fdd9e182363de8d9087dbef6f4ee8a3a136073e5b3",
+ "total_estimator_distribution_draws": 4668000
+}

@@ -1,0 +1,34 @@
+diff --git a/engines/six-engine-preview/causal.py b/engines/six-engine-preview/causal.py
+index 321a850..6710c9f 100644
+--- a/engines/six-engine-preview/causal.py
++++ b/engines/six-engine-preview/causal.py
+@@ -86,4 +86,28 @@ def estimate(p,rows):
+     ate=sum((len(a)+len(b))*(sum(map(Fraction,b))/len(b)-sum(map(Fraction,a))/len(a)) for a,b in strata.values())/len(rows)
+     ipw=sum(Fraction(y)*(1 if t else -1)*(len(a)+len(b))/len(group)
+             for a,b in strata.values() for t,group in enumerate((a,b)) for y in group)/len(rows)
+-    return dict(**decision,estimate=float(ate),ipw=float(ipw),scope='sample distribution under declared DAG and assumptions only')
++    # Additive diagnostics proposal (status-contract audit, POIDH 1618):
++    # min_cell / propensity_range / se / sensitivity_flip_product are
++    # emitted in every non-ABSTAIN regime; FRAGILE grades thin overlap.
++    # Thresholds are a calibrated proposal for maintainer review, and
++    # the se criterion is deliberately NOT an absolute outcome-unit
++    # cutoff (scale-dependent); maintainers may add a declared-scale
++    # relative criterion. Undeclared-U sensitivity cannot be detected
++    # by an overlap gate, hence the sensitivity companion field.
++    min_cell=min(min(len(a),len(b)) for a,b in strata.values())
++    props=[len(b)/(len(a)+len(b)) for a,b in strata.values()]
++    var=0.0
++    for a,b in strata.values():
++        w=(len(a)+len(b))/len(rows)
++        for arm in (a,b):
++            if len(arm)>=2:
++                m=sum(arm)/len(arm)
++                var+=w*w*(sum((v-m)**2 for v in arm)/(len(arm)-1))/len(arm)
++    se=math.sqrt(var)
++    fragile=min_cell<=10 or min(props)<0.01 or max(props)>0.99
++    out=dict(**decision,estimate=float(ate),ipw=float(ipw),
++             min_cell=min_cell,propensity_range=[min(props),max(props)],
++             se=se,sensitivity_flip_product=abs(float(ate)),
++             scope='sample distribution under declared DAG and assumptions only')
++    if fragile:out['status']='FRAGILE_UNDER_ASSUMPTIONS'
++    return out

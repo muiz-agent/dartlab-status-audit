@@ -1,0 +1,38 @@
+name: engine-calls-full
+on: [workflow_dispatch]
+permissions:
+  contents: read
+env:
+  # Upstream engine is pinned by full commit SHA, never by movable tag.
+  DARTLAB_UPSTREAM_SHA: 31a25e2038fe7c1e89965b9f1e69ca21f9af3a29
+jobs:
+  engine-calls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Full expanded actual engine-call run (36,480 calls), compared to committed
+        run: |
+          git clone https://github.com/ivxxbeats/DartLab-Genome /tmp/DartLab-Genome
+          git -C /tmp/DartLab-Genome checkout --detach "$DARTLAB_UPSTREAM_SHA"
+          test "$(git -C /tmp/DartLab-Genome rev-parse HEAD)" = "$DARTLAB_UPSTREAM_SHA"
+          export DARTLAB_ENGINE_DIR=/tmp/DartLab-Genome/engines/six-engine-preview
+          python3 scripts/engine_calls.py --seeds 128 --completion-seeds 64 --subsample-seeds 64 --outdir /tmp/engine-calls-full
+          python3 scripts/compare_rerun.py --mode engine-calls \
+            --committed results --rerun /tmp/engine-calls-full
+          python3 - <<'PY'
+          import csv, json
+          s=json.load(open('/tmp/engine-calls-full/engine_calls_summary.json'))
+          assert s['counts']['new_actual_engine_calls']==36480, s['counts']
+          assert s['max_abs_diff_engine_stratified']<1e-12
+          rows=list(csv.DictReader(open('/tmp/engine-calls-full/engine_calls_per_call.csv')))
+          assert len(rows)==36480
+          print('full engine-call run OK', s['status_counts'], s['runtime_seconds'])
+          PY
+      - uses: actions/upload-artifact@v5
+        with:
+          name: engine-calls-full
+          path: /tmp/engine-calls-full/
